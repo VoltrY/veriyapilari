@@ -18,7 +18,7 @@ static int rastgeleOncelik(void) {
     return aciliyet * 50 + paketPuani - mesafe;
 }
 
-static void teslimatlariUret(Teslimat *arr, int n) {
+static void teslimatlarıUret(Teslimat *arr, int n) {
     int i;
 
     for (i = 0; i < n; i++) {
@@ -135,7 +135,7 @@ static void tekTestCalistir(int n) {
         return;
     }
 
-    teslimatlariUret(arr, n);
+    teslimatlarıUret(arr, n);
 
     for (i = 0; i < n; i++) {
         heapEkleYerel(heap, &heapBoyut, arr[i]);
@@ -163,8 +163,6 @@ static void tekTestCalistir(int n) {
     printf("Array sonucu ID: %d | Oncelik: %d\n", arraySonuc.id, arraySonuc.oncelikPuani);
     printf("Heap sonucu ID: %d | Oncelik: %d\n", heapSonuc.id, heapSonuc.oncelikPuani);
     printf("Queue sonucu ID: %d | Oncelik: %d\n", queueSonuc.id, queueSonuc.oncelikPuani);
-    printf("Yorum: Queue hizlidir fakat onceligi dikkate almaz. Array dogru sonucu bulur fakat tum diziyi gezer. Heap oncelikli secim icin daha uygundur.\n");
-
     free(arr);
     free(heap);
 }

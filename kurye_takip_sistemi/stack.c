@@ -5,10 +5,10 @@ static Islem stack[MAX_TESLIMAT];
 static int tepe = -1;
 
 static Islem bosIslem(void) {
-    Islem islem = {0};
-    islem.teslimatId = -1;
-    islem.kuryeId = -1;
-    return islem;
+    Islem işlem = {0};
+    işlem.teslimatId = -1;
+    işlem.kuryeId = -1;
+    return işlem;
 }
 
 void stackBaslat(void) {
@@ -23,19 +23,19 @@ int stackDoluMu(void) {
     return tepe >= MAX_TESLIMAT - 1;
 }
 
-void push(Islem islem) {
+void push(Islem işlem) {
     if (stackDoluMu()) {
-        printf("Stack dolu, islem kaydedilemedi.\n");
+        printf("Stack dolu, işlem kaydedilemedi.\n");
         return;
     }
 
     tepe++;
-    stack[tepe] = islem;
+    stack[tepe] = işlem;
 }
 
 Islem pop(void) {
     if (stackBosMu()) {
-        printf("Stack bos, geri alinacak islem yok.\n");
+        printf("Stack bos, geri alinacak işlem yok.\n");
         return bosIslem();
     }
 
@@ -59,7 +59,7 @@ void stackYazdir(void) {
         return;
     }
 
-    printf("\nSon islemler:\n");
+    printf("\nSon işlemler:\n");
     for (i = tepe; i >= 0; i--) {
         printf("%s | Teslimat: %d | Kurye: %d | %d -> %d\n",
                stack[i].aciklama,

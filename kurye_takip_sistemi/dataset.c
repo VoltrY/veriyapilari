@@ -110,6 +110,6 @@ void deneyselVeriSetiDurumuGoster(void) {
     printf("Bekleyen teslimat sayisi: %d\n", teslimatDurumSayisi(0));
     printf("Atanmis teslimat sayisi: %d\n", teslimatDurumSayisi(1));
     printf("Teslim edilmis teslimat sayisi: %d\n", teslimatDurumSayisi(2));
-    printf("Heap icinde bekleyen teslimat var mi?: %s\n", heapBosMu() ? "Hayir" : "Evet");
-    printf("Queue icinde kayit var mi?: %s\n", queueBosMu() ? "Hayir" : "Evet");
+    printf("Heap icinde bekleyen teslimat var mı?: %s\n", heapBosMu() ? "Hayır" : "Evet");
+    printf("Queue icinde kayıt var mı?: %s\n", queueBosMu() ? "Hayır" : "Evet");
 }

@@ -9,19 +9,19 @@ void deneyselMenu(void) {
     int secim;
 
     do {
-        /* Bu menu veri yapisi karsilastirmalarini gostermek icindir. */
-        printf("\n===== DENEYSEL VERI YAPISI ISLEMLERI =====\n");
-        printf("1. Queue mantigina gore siradaki teslimati goster\n");
-        printf("2. Heap mantigina gore en oncelikli teslimati goster\n");
-        printf("3. Array ile en oncelikli teslimati lineer arama ile bul\n");
-        printf("4. Bolge grafigini goster\n");
+        /* Bu menu veri yapısı karşılaştırmalarını göstermek icindir. */
+        printf("\n===== DENEYSEL VERI YAPISI İŞLEMLERİ =====\n");
+        printf("1. Queue mantigina gore siradaki teslimatı göster\n");
+        printf("2. Heap mantigina gore en oncelikli teslimatı göster\n");
+        printf("3. Array ile en oncelikli teslimatı lineer arama ile bul\n");
+        printf("4. Bolge grafigini göster\n");
         printf("5. BFS calistir\n");
         printf("6. DFS calistir\n");
         printf("7. Performans testi calistir\n");
         printf("8. Deneysel veri seti yukle\n");
-        printf("9. Deneysel veri seti durumunu goster\n");
+        printf("9. Deneysel veri seti durumunu göster\n");
         printf("0. Ana menuye don\n");
-        printf("Seciminiz: ");
+        printf("Seçiminiz: ");
 
         if (scanf("%d", &secim) != 1) {
             printf("Gecersiz giris.\n");
@@ -30,7 +30,7 @@ void deneyselMenu(void) {
 
         switch (secim) {
             case 1:
-                /* Queue sadece FIFO mantigini gostermek icin kullanilir. */
+                /* Queue sadece FIFO mantigini göstermek icin kullanılır. */
                 queueSiradakiTeslimatiGoster();
                 break;
             case 2:
@@ -40,7 +40,7 @@ void deneyselMenu(void) {
                 arrayOncelikliTeslimatiGoster();
                 break;
             case 4:
-                /* Graph/BFS/DFS bolge baglantilarini gostermek icin deneysel menudededir. */
+                /* Graph/BFS/DFS bolge baglantilarini göstermek icin deneysel menudededir. */
                 graphYazdir();
                 break;
             case 5: {
@@ -97,21 +97,21 @@ int main(void) {
 
     do {
         /* Ana menu operasyonel kullanici icindir. */
-        printf("\n===== KURYE TESLIMAT YONETIM SISTEMI =====\n");
+        printf("\n===== KURYE TESLIMAT YÖNETİM SISTEMI =====\n");
         printf("1. Kurye ekle\n");
         printf("2. Kuryeleri listele\n");
         printf("3. Teslimat ekle\n");
-        printf("4. Tum teslimatlari listele\n");
-        printf("5. Bekleyen teslimatlari listele\n");
+        printf("4. Tüm teslimatları listele\n");
+        printf("5. Bekleyen teslimatları listele\n");
         printf("6. Teslimat ara\n");
-        printf("7. Siradaki teslimati kuryeye ata\n");
+        printf("7. Sıradaki teslimatı kuryeye ata\n");
         printf("8. Teslimati tamamla\n");
         printf("9. Teslimati iptal et\n");
-        printf("10. Kurye teslimat gecmisini goster\n");
-        printf("11. Son islemi geri al\n");
-        printf("12. Deneysel veri yapisi islemleri\n");
-        printf("0. Cikis\n");
-        printf("Seciminiz: ");
+        printf("10. Kurye teslimat geçmişini göster\n");
+        printf("11. Son işlemi geri al\n");
+        printf("12. Deneysel veri yapısı işlemleri\n");
+        printf("0. Çıkış\n");
+        printf("Seçiminiz: ");
 
         if (scanf("%d", &secim) != 1) {
             printf("Gecersiz giris.\n");

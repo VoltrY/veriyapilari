@@ -160,7 +160,7 @@ void kuryeEkle(void) {
     scanf("%d", &kurye.id);
     printf("Kurye adi: ");
     scanf(" %49[^\n]", kurye.ad);
-    printf("Kurye bolgesi: ");
+    printf("Kurye bölgesi: ");
     scanf(" %49[^\n]", kurye.bolge);
 
     if (kuryeEkleParametreli(kurye.id, kurye.ad, kurye.bolge)) {
@@ -199,7 +199,7 @@ void kuryeleriListele(void) {
     int i;
 
     if (kuryeSayisi == 0) {
-        printf("Kayitli kurye yok.\n");
+        printf("Kayıtlı kurye yok.\n");
         return;
     }
 
@@ -219,7 +219,7 @@ void teslimatEkle(void) {
 
     printf("Teslimat ID: ");
     scanf("%d", &teslimat.id);
-    printf("Musteri adi: ");
+    printf("Musteri adı: ");
     scanf(" %49[^\n]", teslimat.musteriAdi);
     printf("Adres: ");
     scanf(" %99[^\n]", teslimat.adres);
@@ -296,18 +296,18 @@ void teslimatlariListele(void) {
     int limit;
 
     if (teslimatSayisi == 0) {
-        printf("Kayitli teslimat yok.\n");
+        printf("Kayıtlı teslimat yok.\n");
         return;
     }
 
     limit = listeLimitiniBelirle(teslimatSayisi);
-    printf("\nTum teslimatlar:\n");
+    printf("\nTüm teslimatlar:\n");
     for (i = 0; i < teslimatSayisi && i < limit; i++) {
         teslimatYazdir(teslimatlar[i]);
     }
 
     if (limit < teslimatSayisi) {
-        printf("Toplam %d teslimatin ilk %d kaydi listelendi.\n", teslimatSayisi, limit);
+        printf("Toplam %d teslimatın ilk %d kaydi listelendi.\n", teslimatSayisi, limit);
     }
 }
 
@@ -345,7 +345,7 @@ void teslimatAra(void) {
 
     teslimatIndex = teslimatAraIndex(teslimatId);
     if (teslimatIndex == -1) {
-        printf("Teslimat bulunamadi.\n");
+        printf("Teslimat bulunamadı.\n");
         return;
     }
 
@@ -440,12 +440,12 @@ void queueSiradakiTeslimatiGoster(void) {
         if (teslimatIndex != -1 && teslimatlar[teslimatIndex].durum == 0) {
             printf("\nQueue FIFO mantigi ile siradaki bekleyen teslimat:\n");
             teslimatYazdir(teslimatlar[teslimatIndex]);
-            printf("Not: Queue FIFO mantigi ile sisteme eklenen ilk bekleyen teslimati gosterir. Oncelik siralamasi yapmaz.\n");
+            printf("Not: Queue FIFO mantigi ile sisteme eklenen ilk bekleyen teslimatı gösterir. Oncelik siralamasi yapmaz.\n");
             return;
         }
     }
 
-    printf("Queue icinde bekleyen teslimat bulunamadi.\n");
+    printf("Queue icinde bekleyen teslimat bulunamadı.\n");
 }
 
 void heapOncelikliTeslimatiGoster(void) {
@@ -469,14 +469,14 @@ void arrayOncelikliTeslimatiGoster(void) {
 
     printf("\nArray lineer arama ile bulunan en oncelikli bekleyen teslimat:\n");
     teslimatYazdir(teslimat);
-    printf("Not: Array dogru teslimati bulur fakat her seferinde tum kayitlari gezer.\n");
+    printf("Not: Array dogru teslimatı bulur fakat her seferinde tum kayitlari gezer.\n");
 }
 
 void oncelikliTeslimatiKuryeyeAta(void) {
     int kuryeIndex;
     int teslimatIndex;
     Teslimat teslimat;
-    Islem islem;
+    Islem işlem;
 
     if (heapBosMu()) {
         printf("Bekleyen teslimat yok.\n");
@@ -517,12 +517,12 @@ void oncelikliTeslimatiKuryeyeAta(void) {
     kuryeler[kuryeIndex].musait = 0;
     kuryeler[kuryeIndex].aktifTeslimatId = teslimatlar[teslimatIndex].id;
 
-    strcpy(islem.aciklama, "Teslimat atama");
-    islem.teslimatId = teslimatlar[teslimatIndex].id;
-    islem.kuryeId = kuryeler[kuryeIndex].id;
-    islem.eskiDurum = 0;
-    islem.yeniDurum = 1;
-    push(islem);
+    strcpy(işlem.aciklama, "Teslimat atama");
+    işlem.teslimatId = teslimatlar[teslimatIndex].id;
+    işlem.kuryeId = kuryeler[kuryeIndex].id;
+    işlem.eskiDurum = 0;
+    işlem.yeniDurum = 1;
+    push(işlem);
 
     printf("Teslimat %d, kurye %s kuryesine atandi.\n",
            teslimatlar[teslimatIndex].id,
@@ -533,7 +533,7 @@ void teslimatiTeslimEdildiYap(void) {
     int teslimatId;
     int teslimatIndex;
     int kuryeIndex;
-    Islem islem;
+    Islem işlem;
 
     printf("Teslim edildi yapilacak teslimat ID: ");
     scanf("%d", &teslimatId);
@@ -551,7 +551,7 @@ void teslimatiTeslimEdildiYap(void) {
 
     kuryeIndex = kuryeAraIndex(teslimatlar[teslimatIndex].atanmisKuryeId);
     if (kuryeIndex == -1) {
-        printf("Atanmis kurye bulunamadi.\n");
+        printf("Atanmış kurye bulunamadı.\n");
         return;
     }
 
@@ -561,12 +561,12 @@ void teslimatiTeslimEdildiYap(void) {
     kuryeler[kuryeIndex].musait = 1;
     kuryeler[kuryeIndex].aktifTeslimatId = -1;
 
-    strcpy(islem.aciklama, "Teslim edildi");
-    islem.teslimatId = teslimatlar[teslimatIndex].id;
-    islem.kuryeId = kuryeler[kuryeIndex].id;
-    islem.eskiDurum = 1;
-    islem.yeniDurum = 2;
-    push(islem);
+    strcpy(işlem.aciklama, "Teslim edildi");
+    işlem.teslimatId = teslimatlar[teslimatIndex].id;
+    işlem.kuryeId = kuryeler[kuryeIndex].id;
+    işlem.eskiDurum = 1;
+    işlem.yeniDurum = 2;
+    push(işlem);
 
     printf("Teslimat teslim edildi olarak isaretlendi.\n");
 }
@@ -576,7 +576,7 @@ void teslimatiIptalEt(void) {
     int teslimatIndex;
     int kuryeIndex = -1;
     int eskiDurum;
-    Islem islem;
+    Islem işlem;
 
     printf("Iptal edilecek teslimat ID: ");
     scanf("%d", &teslimatId);
@@ -601,7 +601,7 @@ void teslimatiIptalEt(void) {
     if (eskiDurum == 1) {
         kuryeIndex = kuryeAraIndex(teslimatlar[teslimatIndex].atanmisKuryeId);
         if (kuryeIndex == -1) {
-            printf("Atanmis kurye bulunamadi.\n");
+            printf("Atanmış kurye bulunamadı.\n");
             return;
         }
 
@@ -609,12 +609,12 @@ void teslimatiIptalEt(void) {
         kuryeler[kuryeIndex].aktifTeslimatId = -1;
     }
 
-    strcpy(islem.aciklama, "Teslimat iptal");
-    islem.teslimatId = teslimatlar[teslimatIndex].id;
-    islem.kuryeId = teslimatlar[teslimatIndex].atanmisKuryeId;
-    islem.eskiDurum = eskiDurum;
-    islem.yeniDurum = 3;
-    push(islem);
+    strcpy(işlem.aciklama, "Teslimat iptal");
+    işlem.teslimatId = teslimatlar[teslimatIndex].id;
+    işlem.kuryeId = teslimatlar[teslimatIndex].atanmisKuryeId;
+    işlem.eskiDurum = eskiDurum;
+    işlem.yeniDurum = 3;
+    push(işlem);
 
     teslimatlar[teslimatIndex].durum = 3;
     teslimatlar[teslimatIndex].atanmisKuryeId = -1;
@@ -631,7 +631,7 @@ void kuryeGecmisiniGoster(void) {
 
     kuryeIndex = kuryeAraIndex(kuryeId);
     if (kuryeIndex == -1) {
-        printf("Kurye bulunamadi.\n");
+        printf("Kurye bulunamadı.\n");
         return;
     }
 
@@ -640,67 +640,67 @@ void kuryeGecmisiniGoster(void) {
 }
 
 void sonIslemiGeriAl(void) {
-    Islem islem = pop();
+    Islem işlem = pop();
     int teslimatIndex;
     int kuryeIndex;
 
-    if (islem.teslimatId == -1) {
+    if (işlem.teslimatId == -1) {
         return;
     }
 
-    teslimatIndex = teslimatAraIndex(islem.teslimatId);
+    teslimatIndex = teslimatAraIndex(işlem.teslimatId);
     if (teslimatIndex == -1) {
-        printf("Geri alma icin gerekli kayit bulunamadi.\n");
+        printf("Geri alma icin gerekli kayıt bulunamadı.\n");
         return;
     }
 
     kuryeIndex = -1;
-    if (islem.kuryeId != -1) {
-        kuryeIndex = kuryeAraIndex(islem.kuryeId);
+    if (işlem.kuryeId != -1) {
+        kuryeIndex = kuryeAraIndex(işlem.kuryeId);
         if (kuryeIndex == -1) {
-            printf("Geri alma icin gerekli kayit bulunamadi.\n");
+            printf("Geri alma icin gerekli kayıt bulunamadı.\n");
             return;
         }
     }
 
-    if (islem.eskiDurum == 0 && islem.yeniDurum == 1) {
+    if (işlem.eskiDurum == 0 && işlem.yeniDurum == 1) {
         teslimatlar[teslimatIndex].durum = 0;
         teslimatlar[teslimatIndex].atanmisKuryeId = -1;
         kuryeler[kuryeIndex].musait = 1;
         kuryeler[kuryeIndex].aktifTeslimatId = -1;
         heapEkle(teslimatlar[teslimatIndex]);
-        printf("Atama islemi geri alindi. Teslimat tekrar bekliyor.\n");
+        printf("Atama işlemi geri alindi. Teslimat tekrar bekliyor.\n");
         return;
     }
 
-    if (islem.eskiDurum == 1 && islem.yeniDurum == 2) {
+    if (işlem.eskiDurum == 1 && işlem.yeniDurum == 2) {
         teslimatlar[teslimatIndex].durum = 1;
-        teslimatlar[teslimatIndex].atanmisKuryeId = islem.kuryeId;
+        teslimatlar[teslimatIndex].atanmisKuryeId = işlem.kuryeId;
         kuryeler[kuryeIndex].musait = 0;
-        kuryeler[kuryeIndex].aktifTeslimatId = islem.teslimatId;
-        kuryeGecmisindenSonTeslimatiSil(kuryeIndex, islem.teslimatId);
-        printf("Teslim edildi islemi geri alindi. Teslimat tekrar atanmis durumda.\n");
+        kuryeler[kuryeIndex].aktifTeslimatId = işlem.teslimatId;
+        kuryeGecmisindenSonTeslimatiSil(kuryeIndex, işlem.teslimatId);
+        printf("Teslim edildi işlemi geri alindi. Teslimat tekrar atanmis durumda.\n");
         return;
     }
 
-    if (islem.yeniDurum == 3) {
-        teslimatlar[teslimatIndex].durum = islem.eskiDurum;
-        teslimatlar[teslimatIndex].atanmisKuryeId = islem.kuryeId;
+    if (işlem.yeniDurum == 3) {
+        teslimatlar[teslimatIndex].durum = işlem.eskiDurum;
+        teslimatlar[teslimatIndex].atanmisKuryeId = işlem.kuryeId;
 
-        if (islem.eskiDurum == 0) {
+        if (işlem.eskiDurum == 0) {
             teslimatlar[teslimatIndex].atanmisKuryeId = -1;
             heapEkle(teslimatlar[teslimatIndex]);
-            printf("Iptal islemi geri alindi. Teslimat tekrar bekliyor.\n");
+            printf("Iptal işlemi geri alindi. Teslimat tekrar bekliyor.\n");
             return;
         }
 
-        if (islem.eskiDurum == 1) {
+        if (işlem.eskiDurum == 1) {
             kuryeler[kuryeIndex].musait = 0;
-            kuryeler[kuryeIndex].aktifTeslimatId = islem.teslimatId;
-            printf("Iptal islemi geri alindi. Teslimat tekrar atanmis durumda.\n");
+            kuryeler[kuryeIndex].aktifTeslimatId = işlem.teslimatId;
+            printf("Iptal işlemi geri alindi. Teslimat tekrar atanmis durumda.\n");
             return;
         }
     }
 
-    printf("Bu islem tipi icin geri alma tanimli degil.\n");
+    printf("Bu işlem tipi icin geri alma tanimli degil.\n");
 }
