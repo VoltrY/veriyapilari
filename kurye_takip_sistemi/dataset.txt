@@ -1,0 +1,27 @@
+[KURYELER]
+1;Ahmet;Kizilay
+2;Mehmet;Cankaya
+3;Ayse;Sihhiye
+4;Zeynep;Ulus
+5;Burak;Bahcelievler
+[TESLIMATLAR]
+101;Furkan;Kizilay Mah.;Kizilay;1;20;1
+102;Yigit;Sihhiye Cad.;Sihhiye;5;3;3
+103;Ali;Cankaya Sok.;Cankaya;4;8;2
+104;Elif;Ulus Meydan;Ulus;2;12;4
+105;Deniz;Bahcelievler 7. Cad.;Bahcelievler;3;6;2
+106;Mert;Emek Sok.;Emek;5;10;3
+107;Ece;Kizilay AVM;Kizilay;4;5;2
+108;Can;Sihhiye Hastane;Sihhiye;5;2;3
+109;Seda;Cankaya Apt.;Cankaya;2;14;1
+110;Okan;Ulus Is Merkezi;Ulus;3;9;4
+111;Derya;Bahcelievler Mah.;Bahcelievler;1;18;1
+112;Kerem;Emek Cad.;Emek;4;7;2
+113;Selin;Kizilay Plaza;Kizilay;5;4;3
+114;Arda;Sihhiye Sok.;Sihhiye;3;11;4
+115;Buse;Cankaya Cad.;Cankaya;4;6;2
+116;Hakan;Ulus Cad.;Ulus;2;13;1
+117;Nisa;Bahcelievler Sok.;Bahcelievler;5;5;3
+118;Eren;Emek Mah.;Emek;1;16;1
+119;Melis;Kizilay Cad.;Kizilay;3;8;4
+120;Tolga;Sihhiye Mah.;Sihhiye;4;9;2
